@@ -75,12 +75,10 @@ function dailyWish(wishes, date, visitor, storage) {
   const today = previous?.day === day && wishes.find(wish => wish.id === previous.id);
   if (today) return today;
 
-  let used = new Set(Array.isArray(previous?.used) ? previous.used : []);
-  let available = wishes.filter(wish => !used.has(wish.id));
-  if (available.length === 0) {
-    used = new Set();
-    available = wishes.length > 1 ? wishes.filter(wish => wish.id !== previous?.id) : wishes;
-  }
+  const used = new Set(Array.isArray(previous?.used) ? previous.used : []);
+  if (previous?.id) used.add(previous.id);
+  const available = wishes.filter(wish => !used.has(wish.id));
+  if (available.length === 0) return null;
 
   const selected = available[hash(visitor + '|' + day) % available.length];
   used.add(selected.id);
@@ -195,8 +193,9 @@ async function showScreen(id, focusId) {
 function loadWishes() {
   return getJson('wishes.json').then(data => {
     if (!Array.isArray(data) || !data.length ||
-        data.some(wish => !wish?.id || !wish.text) ||
-        new Set(data.map(wish => wish.id)).size !== data.length) {
+        data.some(wish => !wish?.id || typeof wish.text !== 'string' || !wish.text.trim()) ||
+        new Set(data.map(wish => wish.id)).size !== data.length ||
+        new Set(data.map(wish => wish.text.trim())).size !== data.length) {
       throw new Error('Некорректная база пожеланий');
     }
     wishes = data;
@@ -208,7 +207,9 @@ function updateWish(date) {
   const day = calendarDay(date);
   if (!wishes || wishDay === day) return;
   wishDay = day;
-  element('wish').textContent = dailyWish(wishes, date, visitor, storage).text;
+  const wish = dailyWish(wishes, date, visitor, storage);
+  element('wish').textContent = wish?.text ?? 'Пока новых пожеланий нет';
+  element('share').hidden = !wish;
   element('share-status').textContent = '';
   element('share-text').hidden = true;
 }
