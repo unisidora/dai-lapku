@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Доброе пожелание от твоего стола.">
+  <title>Дай лапку</title>
+  <link rel="icon" href="./assets/paw.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/paw.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body class="loading">
+  <div id="decoration" aria-hidden="true"></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <main class="stage">
+    <section id="intro" class="screen active">
+      <div class="intro-content">
+        <div class="intro-mark" aria-hidden="true">
+          <span class="paw intro-paw"></span>
+        </div>
+        <p id="greeting" role="status">Я тут кое-что для тебя приготовил…</p>
+      </div>
+      <noscript><p>Включи JavaScript, чтобы открыть пожелание</p></noscript>
+    </section>
+    <section id="invitation" class="screen" hidden>
+      <h1>
+        <button id="paw-button" class="paw-button" type="button">
+          <span class="paw main-paw" aria-hidden="true"></span>
+          <span>Дай лапку</span>
+        </button>
+      </h1>
+      <p id="load-status" class="load-status" role="status"></p>
+    </section>
+    <section id="card" class="screen" hidden>
+      <span class="paw card-paw" aria-hidden="true"></span>
+      <h2 id="wish" tabindex="-1"></h2>
+      <p id="signature" class="signature">С теплом, твой офис</p>
+      <button id="share" class="share" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Поделиться
+      </button>
+      <p id="share-status" class="share-status" role="status"></p>
+      <textarea id="share-text" aria-label="Текст пожелания для копирования" readonly hidden></textarea>
+    </section>
+    <section id="problem" class="screen" hidden>
+      <p>Пожелание пока не загрузилось</p>
+      <button class="share" id="retry" type="button">Попробовать ещё раз</button>
+    </section>
+  </main>
+</body>
+</html>
