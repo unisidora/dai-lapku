@@ -1,0 +1,61 @@
+{
+  "preloader": {
+    "background": "#000000",
+    "ink": "#FFFFFF"
+  },
+  "confetti": [
+    "#FF2674",
+    "#FF6A00",
+    "#FFCD00",
+    "#00A956",
+    "#00A7E8",
+    "#7735FF"
+  ],
+  "default": {
+    "name": "Основная",
+    "colors": {
+      "background": "#FFFFFF",
+      "ink": "#222122",
+      "accent": "#222122",
+      "paw": "#222122",
+      "decor": "#222122"
+    }
+  },
+  "seasons": [
+    {
+      "name": "Новогодняя",
+      "start": "12-01",
+      "end": "01-15",
+      "colors": {
+        "background": "#FFFFFF",
+        "ink": "#173D2B",
+        "accent": "#173D2B",
+        "paw": "#173D2B",
+        "decor": "#72B3DD"
+      },
+      "decoration": {
+        "symbols": [
+          "❄",
+          "❅",
+          "❆"
+        ],
+        "count": 24,
+        "size": 0.8,
+        "sizeVariation": 0.65,
+        "opacity": 0.72
+      },
+      "preloader": {
+        "background": "#0B241A",
+        "ink": "#FFFFFF"
+      },
+      "confetti": {
+        "shape": "star",
+        "colors": [
+          "#FFD43B",
+          "#FFBD00",
+          "#FFE66D"
+        ]
+      }
+    }
+  ]
+}
